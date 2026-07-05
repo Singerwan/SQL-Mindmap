@@ -1,0 +1,55 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta http-equiv="X-UA-Compatible" content="ie=edge" />
+<title>Markmap</title>
+<style>
+* {
+  margin: 0;
+  padding: 0;
+}
+html {
+  font-family: ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji',
+    'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+}
+#mindmap {
+  display: block;
+  width: 100vw;
+  height: 100vh;
+}
+.markmap-dark {
+  background: #27272a;
+  color: white;
+}
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/markmap-toolbar@0.18.12/dist/style.css">
+</head>
+<body>
+<svg id="mindmap"></svg>
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script><script src="https://cdn.jsdelivr.net/npm/markmap-view@0.18.12/dist/browser/index.js"></script><script src="https://cdn.jsdelivr.net/npm/markmap-toolbar@0.18.12/dist/index.js"></script><script>(r => {
+              setTimeout(r);
+            })(function renderToolbar() {
+  const {
+    markmap,
+    mm
+  } = window;
+  const {
+    el
+  } = markmap.Toolbar.create(mm);
+  el.setAttribute('style', 'position:absolute;bottom:20px;right:20px');
+  document.body.append(el);
+})</script><script>((getMarkmap, getOptions, root2, jsonOptions) => {
+              const markmap = getMarkmap();
+              window.mm = markmap.Markmap.create(
+                "svg#mindmap",
+                (getOptions || markmap.deriveOptions)(jsonOptions),
+                root2
+              );
+              if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
+                document.documentElement.classList.add("markmap-dark");
+              }
+            })(() => window.markmap,null,{"content":"","children":[{"content":"SQL","children":[{"content":"Automatic","children":[{"content":"Python","children":[{"content":"Mysql","children":[],"payload":{"tag":"h4","lines":"3,4"}},{"content":"SQL Server","children":[],"payload":{"tag":"h4","lines":"4,5"}}],"payload":{"tag":"h3","lines":"2,3"}},{"content":"Excel .","children":[{"content":"SQL Server","children":[],"payload":{"tag":"h4","lines":"6,7"}}],"payload":{"tag":"h3","lines":"5,6"}}],"payload":{"tag":"h2","lines":"1,2"}}],"payload":{"tag":"h1","lines":"0,1"}},{"content":"DQL","children":[{"content":"6 Clauses<br>syntax","children":[{"content":"<table border=\"1\" class=\"dataframe\"><thead><tr style=\"text-align: center;\"><th>select</th><th>from</th><th>where</th><th>group by</th><th>having</th><th>order by</th></tr></thead><tbody><tr><td>agg (col1), col2</td><td>tabel</td><td>cond|&#x2192;|filter</td><td>col1</td><td>cond|&#x2192;|filter</td><td>desc | asc</td></tr><tr><td>case</td><td>subquery</td><td>NaN</td><td>NaN</td><td>NaN</td><td>NaN</td></tr><tr><td>window function</td><td>NaN</td><td>NaN</td><td>NaN</td><td>NaN</td><td>NaN</td></tr><tr><td>*</td><td>NaN</td><td>NaN</td><td>NaN</td><td>NaN</td><td>sorting</td></tr></tbody></table>","children":[],"payload":{"tag":"h3","lines":"10,11"}}],"payload":{"tag":"h2","lines":"9,10"}},{"content":"6 Clauses","children":[{"content":"5&#xfe0f;&#x20e3;SELECT &#x231b;&#x2003;&#x2002;&#xa0;","children":[{"content":"case end","children":[{"content":"case<br>&#x2003;&#x2003; when cond then value<br><br>&#x2003;&#x2003; -----------------------------<br>end","children":[],"payload":{"tag":"h5","lines":"14,15"}}],"payload":{"tag":"h4","lines":"13,14"}},{"content":"<span style=\"background-color:cyan;color:indigo;font-weight:bold\">subquery</span>","children":[],"payload":{"tag":"h4","lines":"15,16"}},{"content":"agg numerical data<br>rolling running","children":[{"content":"GROUP BY consolidate catagorical data into groups","children":[],"payload":{"tag":"h5","lines":"17,18"}},{"content":"OVER&#x1f3e0; Window Function<br>&#x2003;(PARTITION BY COLN<br>&#x2003;ORDER BY COLN <br>&#x2003;ROWS BETWEEN 1 preceding and current row)","children":[],"payload":{"tag":"h5","lines":"18,19"}},{"content":"df.rolling(3)|df.cumsum() -cum--<br>3 &#x2192;window=3","children":[],"payload":{"tag":"h5","lines":"19,20"}}],"payload":{"tag":"h4","lines":"16,17"}},{"content":"distinct coln","children":[],"payload":{"tag":"h4","lines":"20,21"}},{"content":"top 3 coln","children":[],"payload":{"tag":"h4","lines":"21,22"}},{"content":"case query","children":[],"payload":{"tag":"h4","lines":"22,23"}},{"content":"RANK","children":[{"content":"df.rank()","children":[{"content":"df[&apos;coln&apos;].rank(axis=0, method=&apos;average&apos;, numeric_only=False, <br>na_option=&apos;keep&apos;, ascending=True, pct=False)","children":[],"payload":{"tag":"h6","lines":"25,26"}}],"payload":{"tag":"h5","lines":"24,25"}},{"content":"example","children":[{"content":"rank the orders based on their sales from highest to lowest","children":[],"payload":{"tag":"h6","lines":"27,28"}}],"payload":{"tag":"h5","lines":"26,27"}},{"content":"syntax","children":[{"content":"select col rank() over(order by col desc) as ncolname","children":[],"payload":{"tag":"h6","lines":"29,30"}}],"payload":{"tag":"h5","lines":"28,29"}},{"content":"percentage","children":[{"content":"&lt;= &#x2003;&#xa0;","children":[{"content":"cume_dist()","children":[],"payload":{"tag":"li","lines":"32,33"}}],"payload":{"tag":"h6","lines":"31,32"}},{"content":"&lt;&#xa0;&#xa0; &#x2003;&#xa0;","children":[{"content":"percent_rank()","children":[],"payload":{"tag":"li","lines":"34,35"}}],"payload":{"tag":"h6","lines":"33,34"}}],"payload":{"tag":"h5","lines":"30,31"}},{"content":"integer","children":[{"content":"= &#x2705;tie&#x2705;","children":[{"content":"row_number()-unique","children":[],"payload":{"tag":"li","lines":"37,38"}}],"payload":{"tag":"h6","lines":"36,37"}},{"content":"&#x2193; &#x274c;tie&#x274c;","children":[{"content":"&#x2705;gap&#x2705; rank()","children":[],"payload":{"tag":"li","lines":"39,40"}},{"content":"&#x2705;gap&#x2705; dense_rank()","children":[],"payload":{"tag":"li","lines":"40,41"}},{"content":"&#x274c;gap&#x274c; ntile(n)","children":[],"payload":{"tag":"li","lines":"41,42"}}],"payload":{"tag":"h6","lines":"38,39"}}],"payload":{"tag":"h5","lines":"35,36"}}],"payload":{"tag":"h4","lines":"23,24"}}],"payload":{"tag":"h3","lines":"12,13"}},{"content":"1&#xfe0f;&#x20e3;FROM&#x2003; &#x1f4c5;&#x2002;&#xa0;&#xa0;&#xa0;&#x2002;","children":[{"content":"<span style=\"background-color:cyan;color:indigo;font-weight:bold\">subquery</span>","children":[],"payload":{"tag":"h4","lines":"43,44"}},{"content":"Join","children":[],"payload":{"tag":"h4","lines":"44,45"}}],"payload":{"tag":"h3","lines":"42,43"}},{"content":"2&#xfe0f;&#x20e3;WHERE &#x231b;&#x2003;&#x2003;","children":[{"content":"<span style=\"background-color:cyan;color:indigo;font-weight:bold\">subquery</span>","children":[],"payload":{"tag":"h4","lines":"46,47"}},{"content":"condtion","children":[],"payload":{"tag":"h4","lines":"47,48"}}],"payload":{"tag":"h3","lines":"45,46"}},{"content":"3&#xfe0f;&#x20e3;GROUP BY&#x1f469;&#x200d;&#x1f469;&#x200d;&#x1f467;&#x200d;&#x1f467; &#xa0;&#xa0;","children":[{"content":"catgorical data","children":[],"payload":{"tag":"h4","lines":"49,50"}}],"payload":{"tag":"h3","lines":"48,49"}},{"content":"4&#xfe0f;&#x20e3;HAVING &#x231b;&#x2002;&#xa0;&#xa0;&#xa0;&#xa0;&#xa0;","children":[{"content":"<span style=\"background-color:cyan;color:indigo;font-weight:bold\">subquery</span>","children":[],"payload":{"tag":"h4","lines":"51,52"}},{"content":"a specific group","children":[],"payload":{"tag":"h4","lines":"52,53"}}],"payload":{"tag":"h3","lines":"50,51"}},{"content":"6&#xfe0f;&#x20e3;ORDERE BY&#x1f4f6;","children":[{"content":"sort","children":[],"payload":{"tag":"h4","lines":"54,55"}}],"payload":{"tag":"h3","lines":"53,54"}}],"payload":{"tag":"h2","lines":"11,12"}}],"payload":{"tag":"h1","lines":"8,9"}},{"content":"DDL","children":[],"payload":{"tag":"h1","lines":"56,57"}},{"content":"DML","children":[],"payload":{"tag":"h1","lines":"57,58"}}]},{})</script>
+</body>
+</html>
